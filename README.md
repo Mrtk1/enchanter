@@ -3,6 +3,7 @@
 Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**.
 
 **Enchanter wiki:** https://enchanterwiki.github.io/
+**Simple Components wiki:** https://simplecomponentswiki.github.io/
 
 - **Enchanter** — client-side `/enchanter` commands to apply every enchantment at max level or 255, add a single enchantment, or remove one. No server installation required; works in singleplayer and multiplayer (Creative mode only). Wiki pages:
   - [Home](https://enchanterwiki.github.io/)
@@ -10,7 +11,7 @@ Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**.
   - [Commands](https://enchanterwiki.github.io/commands.html)
   - [Errors & Fixes](https://enchanterwiki.github.io/errors.html)
   - [FAQ](https://enchanterwiki.github.io/faq.html)
-- **Simple Components** — backports Minecraft 26.3's simplified item component syntax to `/give` on 1.20.1 (for example `/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]`). Multiplayer needs it on both client and server. See [`components-1.20.1/README.md`](components-1.20.1/README.md) for its documentation.
+- **Simple Components** — backports Minecraft 26.3's simplified item component syntax to `/give` on 1.20.1 (for example `/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]`). Multiplayer needs it on both client and server. See [`components-1.20.1/README.md`](components-1.20.1/README.md) or the [Simple Components wiki](https://simplecomponentswiki.github.io/) for its documentation:
 
 ## Project layout
 
@@ -68,6 +69,8 @@ The static Enchanter wiki lives in `docs/` and is served with GitHub Pages:
 - `docs/commands.html` — command reference and examples
 - `docs/errors.html` — errors and fixes
 - `docs/faq.html` — frequently asked questions
+
+The static Simple Components wiki lives in its own repository with its own URL: https://simplecomponentswiki.github.io/ (source: https://github.com/simplecomponentswiki/simplecomponentswiki.github.io).
 
 ## License
 
