@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "enchanter",
+	"version": "${version}",
+	"name": "Enchanter",
+	"description": "Client-side /enchanter komutu: eşyaları Yaratıcı modda tek komutla büyüler.",
+	"authors": [
+		"Mrtk1"
+	],
+	"license": "MIT",
+	"icon": "assets/enchanter/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.mrtk1.enchanter.EnchanterClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.14",
+		"fabric-api": "*",
+		"minecraft": "~1.20.1"
+	}
+}

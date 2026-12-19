@@ -1,0 +1,12 @@
+{
+	"enchanter.usage": "Kullanım: /enchanter <all-possible|all|remove|one> ... (Sadece Yaratıcı mod)",
+	"enchanter.error.creative_only": "Bu komut sadece Yaratıcı modda kullanılabilir.",
+	"enchanter.error.no_item": "Önce ana elinde bir eşya tut!",
+	"enchanter.error.no_registry": "Büyü verileri henüz hazır değil.",
+	"enchanter.error.unknown_enchantment": "Bilinmeyen büyü: %s",
+	"enchanter.error.not_present": "%s elindeki eşyada yok.",
+	"enchanter.error.nothing": "Eline hiçbir büyü uygulanamadı.",
+	"enchanter.success.applied": "%2$s eşyasına %1$s büyü uygulandı.",
+	"enchanter.success.single": "%3$s eşyasına %2$s seviye %1$s ayarlandı.",
+	"enchanter.success.removed": "%2$s eşyasından %1$s kaldırıldı."
+}

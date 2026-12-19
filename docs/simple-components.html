@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Components — Mods Wiki</title>
+  <meta name="description" content="Simple Components documentation: 26.3-style item component syntax for /give on Fabric 1.20.1.">
+  <link rel="icon" type="image/png" href="assets/img/simplecomponents-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-components">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M1</span>
+        <span>Mrtk1 Mods <span class="brand-sub">Wiki</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="enchanter.html">Enchanter</a>
+        <a href="simple-components.html" class="active">Simple Components</a>
+        <a class="nav-ext nav-github" href="https://github.com/Mrtk1/enchanter" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <div class="page-head-inner">
+          <img class="mod-icon" src="assets/img/simplecomponents-icon.png" alt="Simple Components icon" width="112" height="112">
+          <div>
+            <h1>Simple Components</h1>
+            <p class="lead">Brings Minecraft 26.3's simplified item component syntax to <code>/give</code> on Minecraft 1.20.1 (Fabric).</p>
+            <div class="badges">
+              <span class="badge accent">Fabric</span>
+              <span class="badge">Client + Server</span>
+              <span class="badge">1.20.1</span>
+              <span class="badge gold">Backport</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="docs-layout">
+        <aside class="toc" aria-label="Table of contents">
+          <p class="toc-title">On this page</p>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#syntax">Syntax</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#examples">Examples</a></li>
+            <li><a href="#limitations">Limitations</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </aside>
+
+        <article class="article">
+          <section id="overview">
+            <h2><span class="num">01</span> Overview</h2>
+            <p>
+              <strong>Simple Components</strong> replaces the vanilla <code>/give</code> command on Minecraft 1.20.1 with a version
+              that accepts the simplified item component syntax introduced in Minecraft 26.3:
+            </p>
+            <div class="code">
+              <div class="code-label">
+                <span>Example</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code>/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]</code></pre>
+            </div>
+            <p>The classic 1.20.1 syntax keeps working too:</p>
+            <div class="code">
+              <div class="code-label">
+                <span>Legacy syntax</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code>/give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}</code></pre>
+            </div>
+            <div class="callout">
+              <span class="ico" aria-hidden="true">ℹ️</span>
+              <p><strong>Client + Server mod:</strong> in multiplayer, install it on <strong>both the client and the server</strong>. The client registers the custom argument type and suggestions; the server executes the command. In singleplayer, installing the jar on the client is enough.</p>
+            </div>
+          </section>
+
+          <section id="requirements">
+            <h2><span class="num">02</span> Requirements</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Requirement</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Minecraft</td>
+                    <td>1.20.1</td>
+                  </tr>
+                  <tr>
+                    <td>Fabric Loader</td>
+                    <td>0.16.14</td>
+                  </tr>
+                  <tr>
+                    <td>Fabric API</td>
+                    <td><code>0.92.13+1.20.1</code> or newer</td>
+                  </tr>
+                  <tr>
+                    <td>Java</td>
+                    <td>17+</td>
+                  </tr>
+                  <tr>
+                    <td>Environment</td>
+                    <td>Client and Server (multiplayer)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="installation">
+            <h2><span class="num">03</span> Installation</h2>
+            <ol class="steps">
+              <li>Install <strong>Fabric Loader 0.16.14</strong> for Minecraft 1.20.1.</li>
+              <li>Place <strong>Fabric API</strong> <code>0.92.13+1.20.1</code> (or newer) in <code>.minecraft/mods</code>.</li>
+              <li>Place <code>simplecomponents-1.0.0.jar</code> in <code>.minecraft/mods</code> — on the server too when playing multiplayer.</li>
+            </ol>
+            <div class="code">
+              <div class="code-label">
+                <span>Build from source</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code>cd components-1.20.1
+./gradlew.bat build
+# Output: components-1.20.1/build/libs/simplecomponents-1.0.0.jar</code></pre>
+            </div>
+          </section>
+
+          <section id="syntax">
+            <h2><span class="num">04</span> Syntax</h2>
+            <div class="code">
+              <div class="code-label">
+                <span>Command format</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code>/give &lt;targets&gt; &lt;item&gt;[&lt;component&gt;=&lt;value&gt;, ...] [&lt;count&gt;]</code></pre>
+            </div>
+            <ul>
+              <li>Components go inside <code>[...]</code> and are separated by commas. Whitespace is allowed.</li>
+              <li><code>component=value</code> sets a component; <code>!component</code> removes it.</li>
+              <li>Each component can be used only <strong>once</strong> per command — mixing <code>component=...</code> and <code>!component</code> is rejected.</li>
+              <li>Values use flexible 26.3-style SNBT: both <code>:</code> and <code>=</code> work as map separators, and unquoted strings like <code>unbreaking</code>, <code>epic</code>, or <code>true</code> are accepted.</li>
+              <li>Legacy <code>{NBT}</code> can be placed before <code>[...]</code>; the components are applied on top of it.</li>
+              <li>The <code>minecraft:</code> prefix is optional (<code>minecraft:max_stack_size</code> is the same as <code>max_stack_size</code>).</li>
+              <li>Tab completion suggests item IDs, component names, and values for <code>rarity</code>, <code>unbreakable</code>, and <code>enchantment_glint_override</code>.</li>
+            </ul>
+          </section>
+
+          <section id="components">
+            <h2><span class="num">05</span> Components</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Values</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>max_stack_size</code></td>
+                    <td><code>1</code>–<code>99</code></td>
+                    <td>Cannot be greater than 1 on a damageable item; use <code>!max_damage</code> first. <code>!max_stack_size</code> forces 1.</td>
+                  </tr>
+                  <tr>
+                    <td><code>max_damage</code></td>
+                    <td><code>&gt;= 1</code></td>
+                    <td>Maximum durability. <code>!max_damage</code> removes damageability.</td>
+                  </tr>
+                  <tr>
+                    <td><code>damage</code></td>
+                    <td><code>&gt;= 0</code></td>
+                    <td>Must be less than <code>max_damage</code>. <code>!damage</code> resets to 0.</td>
+                  </tr>
+                  <tr>
+                    <td><code>unbreakable</code></td>
+                    <td><code>{}</code>, <code>true</code>, <code>false</code></td>
+                    <td><code>{}</code> means <code>true</code>. <code>false</code> or <code>!unbreakable</code> removes it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>enchantments</code></td>
+                    <td><code>{unbreaking=3, sharpness:5}</code> or <code>{levels:{...}, show_in_tooltip:...}</code></td>
+                    <td>Levels 1–255. Namespaced IDs or short names. <code>show_in_tooltip</code> is accepted but not applied on 1.20.1. <code>!enchantments</code> clears it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>stored_enchantments</code></td>
+                    <td>Same as <code>enchantments</code></td>
+                    <td>Stored enchantments, e.g. for enchanted books. <code>!stored_enchantments</code> clears it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>custom_name</code></td>
+                    <td><code>"Excalibur"</code> or <code>{text:"Excalibur", color:"gold", italic:false}</code></td>
+                    <td>Stored as <code>display.Name</code>. <code>!custom_name</code> removes it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>item_name</code></td>
+                    <td>Text component</td>
+                    <td>Shown when there is no <code>custom_name</code>. <code>!item_name</code> removes it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>lore</code></td>
+                    <td>List of text components</td>
+                    <td>Mixed strings and JSON-style text objects are supported. <code>!lore</code> clears it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>rarity</code></td>
+                    <td><code>common</code>, <code>uncommon</code>, <code>rare</code>, <code>epic</code></td>
+                    <td><code>!rarity</code> forces <code>common</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>repair_cost</code></td>
+                    <td><code>&gt;= 0</code></td>
+                    <td>Anvil repair cost. <code>!repair_cost</code> clears it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>custom_data</code></td>
+                    <td>Compound, e.g. <code>{foo:1, bar:"baz"}</code></td>
+                    <td>Merged into the item's root NBT. <code>!custom_data</code> removes keys added by <code>custom_data</code> in the same list.</td>
+                  </tr>
+                  <tr>
+                    <td><code>enchantment_glint_override</code></td>
+                    <td><code>true</code> / <code>false</code></td>
+                    <td>Forces the enchantment glint on or off. <code>!enchantment_glint_override</code> removes it.</td>
+                  </tr>
+                  <tr>
+                    <td><code>dyed_color</code></td>
+                    <td><code>0</code>–<code>16777215</code> or <code>{rgb:16711680}</code></td>
+                    <td>Leather armor color (<code>display.color</code>). <code>!dyed_color</code> removes it.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="examples">
+            <h2><span class="num">06</span> Examples</h2>
+            <div class="code">
+              <div class="code-label">
+                <span>Give commands</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code># 99-stack totem with Unbreaking III
+/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]
+
+# Unbreakable sword with a custom name
+/give @s diamond_sword[unbreakable={}, custom_name={text:"Excalibur", color:"gold", italic:false}]
+
+# Stackable sword (remove damageability first)
+/give @s diamond_sword[max_stack_size=99, !max_damage]
+
+# Custom durability, damage and repair cost
+/give @s diamond_pickaxe[max_damage=5000, damage=10, enchantments={sharpness=5}, repair_cost=3]
+
+# Rarity and lore
+/give @s golden_apple[rarity=epic, lore=["Sweet", {text:"and sour", color:"gold"}]]
+
+# 26.3 levels format
+/give @s diamond_sword[enchantments={levels:{minecraft:sharpness=3}, show_in_tooltip:false}]
+
+# Enchanted book
+/give @s enchanted_book[stored_enchantments={mending=1}]
+
+# Leather armor color
+/give @s leather_chestplate[dyed_color={rgb:16711680}]
+
+# Custom NBT data
+/give @s stick[custom_data={foo:1, bar:"baz", tags:[1,2,3]}]
+
+# Legacy 1.20.1 syntax still works
+/give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}</code></pre>
+            </div>
+          </section>
+
+          <section id="limitations">
+            <h2><span class="num">07</span> Limitations</h2>
+            <ul>
+              <li>Not every 26.3 component exists. Components such as <code>fire_resistant</code>, <code>attribute_modifiers</code>, <code>tooltip_display</code>, <code>food</code>, <code>consumable</code>, <code>equippable</code>, <code>banner_layers</code>, and <code>map_color</code> are not supported.</li>
+              <li>Unquoted values containing <code>:</code> can be ambiguous: <code>{id:minecraft:sharpness}</code> parses as key <code>id:minecraft</code> with value <code>sharpness</code>. Use <code>{id:"minecraft:sharpness"}</code> or <code>{minecraft:sharpness:3}</code> instead.</li>
+              <li>Minecraft 1.20.1 has no real data component system, so components are converted to NBT. A <code>SimpleComponents</code> marker compound stores 1.20.1 equivalents of <code>max_stack_size</code>, <code>max_damage</code>, <code>rarity</code>, <code>item_name</code>, and <code>enchantment_glint_override</code>. Clients without the mod see the items as vanilla items for those properties.</li>
+              <li><code>max_stack_size</code> and <code>rarity</code> cannot be truly "unset" in 1.20.1, so <code>!max_stack_size</code> forces 1 and <code>!rarity</code> forces <code>common</code>.</li>
+              <li><code>!custom_data</code> only removes keys added by <code>custom_data</code> in the same component list; it does not touch keys from legacy <code>{NBT}</code>. Since a component can only appear once per command, <code>!custom_data</code> is effectively a no-op on its own.</li>
+              <li><code>show_in_tooltip</code> inside <code>enchantments</code> is accepted but not applied, because 1.20.1 does not track tooltip visibility as a separate flag.</li>
+              <li>Enchantment levels are limited to 1–255.</li>
+              <li>This mod replaces the vanilla <code>/give</code> command. Other mods that modify <code>/give</code> may conflict.</li>
+            </ul>
+          </section>
+
+          <section id="how-it-works">
+            <h2><span class="num">08</span> How it works</h2>
+            <ul>
+              <li><code>ComponentsItemArgument</code> — a custom Brigadier argument type that reads <code>&lt;item&gt;{NBT}[component=value, ...]</code>. It is stateless, so the command tree can be serialized without loss when sent to the client.</li>
+              <li><code>GiveCommandWithComponents</code> — removes the vanilla <code>/give</code> node from the command tree root and registers its own <code>/give</code>. Stack splitting, inventory insertion, dropping on the ground, and feedback match vanilla 1.20.1 behavior.</li>
+              <li><code>ItemStackMixin</code> — reads the <code>SimpleComponents</code> marker to answer <code>getMaxCount</code>, <code>getMaxDamage</code>, <code>isDamageable</code>, <code>getRarity</code>, <code>hasGlint</code>, and <code>getName</code>, so stack size, durability, rarity color, name, and glint behave correctly throughout the game.</li>
+            </ul>
+          </section>
+
+          <section id="faq">
+            <h2><span class="num">09</span> FAQ</h2>
+
+            <details class="faq">
+              <summary>Do I need the mod on the server?</summary>
+              <div class="faq-body">
+                <p>Yes, in multiplayer install it on both the client and the server. Singleplayer only needs it on the client.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Will items created with this mod work for players without it?</summary>
+              <div class="faq-body">
+                <p>Enchantments, names, lore, and regular NBT are stored in standard 1.20.1 NBT and work for everyone. Properties that only exist through the mod's <code>SimpleComponents</code> marker — such as stack size, durability, rarity, and glint override — only apply for players who also have the mod installed.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Why does <code>max_stack_size=99</code> fail on a sword?</summary>
+              <div class="faq-body">
+                <p>A damageable item cannot stack above 1. Remove damageability first: <code>/give @s diamond_sword[max_stack_size=99, !max_damage]</code>.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Is the old <code>{NBT}</code> syntax still supported?</summary>
+              <div class="faq-body">
+                <p>Yes. You can use only <code>{NBT}</code>, only <code>[...]</code>, or both — components are applied on top of the legacy NBT.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Does this conflict with other mods?</summary>
+              <div class="faq-body">
+                <p>It replaces the vanilla <code>/give</code> command, so mods that also modify <code>/give</code> may conflict.</p>
+              </div>
+            </details>
+          </section>
+
+          <hr>
+          <p>
+            Source code and issues: <a href="https://github.com/Mrtk1/enchanter" rel="noopener">github.com/Mrtk1/enchanter</a>.
+            For one-command enchantments, see <a href="enchanter.html">Enchanter</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Mrtk1 · MIT License</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="enchanter.html">Enchanter</a>
+        <a href="simple-components.html">Simple Components</a>
+        <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source</a>
+        <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+	"enchanter.usage": "Usage: /enchanter <all-possible|all|remove|one> ... (Creative mode only)",
+	"enchanter.error.creative_only": "This command can only be used in Creative mode.",
+	"enchanter.error.no_item": "Hold an item in your main hand first!",
+	"enchanter.error.no_registry": "Enchantment data is not available yet.",
+	"enchanter.error.unknown_enchantment": "Unknown enchantment: %s",
+	"enchanter.error.not_present": "%s is not on the held item.",
+	"enchanter.error.nothing": "No enchantments could be applied to the held item.",
+	"enchanter.success.applied": "Applied %1$s enchantments to %2$s.",
+	"enchanter.success.single": "Set %1$s (level %2$s) on %3$s.",
+	"enchanter.success.removed": "Removed %1$s from %2$s."
+}

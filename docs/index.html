@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mods Wiki — Enchanter &amp; Simple Components</title>
+  <meta name="description" content="Documentation for Enchanter and Simple Components — Fabric mods for Minecraft 1.20.1 and 26.3.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M1</span>
+        <span>Mrtk1 Mods <span class="brand-sub">Wiki</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="enchanter.html">Enchanter</a>
+        <a href="simple-components.html">Simple Components</a>
+        <a class="nav-ext nav-github" href="https://github.com/Mrtk1/enchanter" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Fabric · Minecraft 1.20.1 &amp; 26.3</span>
+        <h1>Small Fabric mods that make <span class="grad">Creative mode</span> more powerful.</h1>
+        <p class="lead">
+          Two lightweight mods, fully documented in English: <strong>Enchanter</strong> for one-command
+          enchantments and <strong>Simple Components</strong> for 26.3-style item component syntax on 1.20.1.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="enchanter.html">Enchanter docs</a>
+          <a class="btn btn-purple" href="simple-components.html">Simple Components docs</a>
+          <a class="btn btn-ghost" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="mod-grid">
+          <a class="mod-card enchanter" href="enchanter.html">
+            <div class="mod-card-top">
+              <img class="mod-icon" src="assets/img/enchanter-icon.png" alt="Enchanter icon" width="96" height="96">
+              <div>
+                <h3>Enchanter</h3>
+                <div class="badges">
+                  <span class="badge purple">Fabric</span>
+                  <span class="badge">Client-side</span>
+                  <span class="badge">1.20.1</span>
+                  <span class="badge">26.3</span>
+                  <span class="badge gold">Creative only</span>
+                </div>
+              </div>
+            </div>
+            <p class="mod-desc">
+              Apply every enchantment at max level or 255, add a single enchantment, or remove one — with a
+              single <code>/enchanter</code> command. No server installation required.
+            </p>
+            <ul class="feat">
+              <li>Works in singleplayer and multiplayer</li>
+              <li>Separate builds for Minecraft 1.20.1 and 26.3</li>
+              <li>Tab completion for enchantment names</li>
+            </ul>
+            <span class="card-cta">Read the Enchanter docs →</span>
+          </a>
+
+          <a class="mod-card components" href="simple-components.html">
+            <div class="mod-card-top">
+              <img class="mod-icon" src="assets/img/simplecomponents-icon.png" alt="Simple Components icon" width="96" height="96">
+              <div>
+                <h3>Simple Components</h3>
+                <div class="badges">
+                  <span class="badge accent">Fabric</span>
+                  <span class="badge">Client + Server</span>
+                  <span class="badge">1.20.1</span>
+                  <span class="badge gold">Backport</span>
+                </div>
+              </div>
+            </div>
+            <p class="mod-desc">
+              Brings Minecraft 26.3's simplified item component syntax to 1.20.1 <code>/give</code>:
+              <code>totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]</code>.
+            </p>
+            <ul class="feat">
+              <li>14 item components including enchantments, lore, and custom data</li>
+              <li>Legacy <code>{NBT}</code> syntax keeps working</li>
+              <li>Tab completion for items, components, and common values</li>
+            </ul>
+            <span class="card-cta">Read the Simple Components docs →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="versions">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Version matrix</p>
+          <h2>Choose the right jar</h2>
+          <p>Both Enchanter jars share the same file name. Only install the jar built for your Minecraft version, and never put both in the same <code>mods</code> folder.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mod</th>
+                <th>Minecraft</th>
+                <th>Fabric Loader</th>
+                <th>Fabric API</th>
+                <th>Java</th>
+                <th>Side</th>
+                <th>Jar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="enchanter.html">Enchanter</a></td>
+                <td>26.3 <span class="badge gold">also 26.4</span></td>
+                <td>0.20.1</td>
+                <td><code>0.165.0+26.3</code></td>
+                <td>25+</td>
+                <td>Client</td>
+                <td><code>enchanter-1.0.0.jar</code></td>
+              </tr>
+              <tr>
+                <td><a href="enchanter.html">Enchanter</a></td>
+                <td>1.20.1</td>
+                <td>0.16.14</td>
+                <td><code>0.92.13+1.20.1</code></td>
+                <td>17+</td>
+                <td>Client</td>
+                <td><code>enchanter-1.0.0.jar</code></td>
+              </tr>
+              <tr>
+                <td><a href="simple-components.html">Simple Components</a></td>
+                <td>1.20.1</td>
+                <td>0.16.14</td>
+                <td><code>0.92.13+1.20.1</code></td>
+                <td>17+</td>
+                <td>Client + Server</td>
+                <td><code>simplecomponents-1.0.0.jar</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="ico" aria-hidden="true">ℹ️</span>
+          <p><strong>Mixing mods:</strong> Simple Components uses mod id <code>simplecomponents</code>, so it can live in the same 1.20.1 <code>mods</code> folder as the 1.20.1 Enchanter jar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quick-start">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Quick start</p>
+          <h2>Install in four steps</h2>
+        </div>
+        <ol class="steps">
+          <li>Install <strong>Fabric Loader</strong> for your Minecraft version (see the version matrix above).</li>
+          <li>Download <strong>Fabric API</strong> matching that Minecraft version and place it in <code>.minecraft/mods</code>.</li>
+          <li>Place the matching mod jar in <code>.minecraft/mods</code> — for Simple Components, install it on both client and server in multiplayer.</li>
+          <li>Launch the game, switch to <strong>Creative mode</strong> (for Enchanter), and run the commands from the docs pages.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Mrtk1 · MIT License</span>
+      <div class="footer-links">
+        <a href="enchanter.html">Enchanter</a>
+        <a href="simple-components.html">Simple Components</a>
+        <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source</a>
+        <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

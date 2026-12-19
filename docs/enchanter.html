@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enchanter — Mods Wiki</title>
+  <meta name="description" content="Enchanter documentation: client-side /enchanter commands for Fabric on Minecraft 1.20.1 and 26.3.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-enchanter">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M1</span>
+        <span>Mrtk1 Mods <span class="brand-sub">Wiki</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="enchanter.html" class="active">Enchanter</a>
+        <a href="simple-components.html">Simple Components</a>
+        <a class="nav-ext nav-github" href="https://github.com/Mrtk1/enchanter" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <div class="page-head-inner">
+          <img class="mod-icon" src="assets/img/enchanter-icon.png" alt="Enchanter icon" width="112" height="112">
+          <div>
+            <h1>Enchanter</h1>
+            <p class="lead">Client-side <code>/enchanter</code> commands for Fabric — apply every enchantment at max level or 255, add a single enchantment, or remove one.</p>
+            <div class="badges">
+              <span class="badge purple">Fabric</span>
+              <span class="badge">Client-side</span>
+              <span class="badge">1.20.1</span>
+              <span class="badge">26.3 / 26.4</span>
+              <span class="badge gold">Creative only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="docs-layout">
+        <aside class="toc" aria-label="Table of contents">
+          <p class="toc-title">On this page</p>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#versions">Versions</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="#examples">Examples</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </aside>
+
+        <article class="article">
+          <section id="overview">
+            <h2><span class="num">01</span> Overview</h2>
+            <p>
+              <strong>Enchanter</strong> adds one command, <code>/enchanter</code>, that edits the enchantments of the item
+              you are holding. It is fully <strong>client-side</strong>: the command is registered on the client and
+              needs no server installation.
+            </p>
+            <ul>
+              <li>Works in <strong>singleplayer</strong> and <strong>multiplayer</strong> — enchantments are synced to the server, so damage, tooltips, and anvil behavior work normally.</li>
+              <li>Commands only work in <strong>Creative mode</strong>.</li>
+              <li>Tab completion suggests enchantment names with or without the <code>minecraft:</code> namespace.</li>
+            </ul>
+          </section>
+
+          <section id="versions">
+            <h2><span class="num">02</span> Versions</h2>
+            <p>The same mod is built for two Minecraft versions. Both jars are named <code>enchanter-1.0.0.jar</code> and share the mod id <code>enchanter</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Minecraft</th>
+                    <th>Fabric Loader</th>
+                    <th>Fabric API</th>
+                    <th>Java</th>
+                    <th>Source folder</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>26.3 <span class="badge gold">also 26.4</span></td>
+                    <td>0.20.1</td>
+                    <td><code>0.165.0+26.3</code></td>
+                    <td>25+</td>
+                    <td><code>26.3/</code></td>
+                  </tr>
+                  <tr>
+                    <td>1.20.1</td>
+                    <td>0.16.14</td>
+                    <td><code>0.92.13+1.20.1</code></td>
+                    <td>17+</td>
+                    <td><code>1.20.1/</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout purple">
+              <span class="ico" aria-hidden="true">⚠️</span>
+              <p><strong>Do not install both jars together.</strong> They share the mod id <code>enchanter</code> and will conflict. Pick the jar built for your Minecraft version.</p>
+            </div>
+          </section>
+
+          <section id="installation">
+            <h2><span class="num">03</span> Installation</h2>
+            <ol class="steps">
+              <li>Install <strong>Fabric Loader</strong> for your Minecraft version (see <a href="#versions">Versions</a>).</li>
+              <li>Download <strong>Fabric API</strong> matching your Minecraft version and place it in <code>.minecraft/mods</code>.</li>
+              <li>Build the jar for your version from the matching source folder (or download a release), then place <code>enchanter-1.0.0.jar</code> in <code>.minecraft/mods</code>.</li>
+              <li>Launch the game. No server installation is required, even in multiplayer.</li>
+            </ol>
+            <div class="code">
+              <div class="code-label">
+                <span>Build from source</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code>cd 26.3
+./gradlew.bat build
+# Output: 26.3/build/libs/enchanter-1.0.0.jar</code></pre>
+            </div>
+          </section>
+
+          <section id="commands">
+            <h2><span class="num">04</span> Commands</h2>
+            <p>Hold the target item in your main hand while running a command. The enchantments are applied to that item.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/enchanter all-possible max</code></td>
+                    <td>Every enchantment applicable to the held item, each at its own maximum level. Excludes <code>binding_curse</code> and <code>vanishing_curse</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter all-possible 255</code></td>
+                    <td>Same as above, but every enchantment at level 255.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter all max</code></td>
+                    <td>Every enchantment in the game, each at its maximum level. Excludes only <code>binding_curse</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter all 255</code></td>
+                    <td>Same as above, but every enchantment at level 255.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter one &lt;enchantment&gt; max</code></td>
+                    <td>Adds a single enchantment at its maximum level.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter one &lt;enchantment&gt; 255</code></td>
+                    <td>Adds a single enchantment at level 255.</td>
+                  </tr>
+                  <tr>
+                    <td><code>/enchanter remove &lt;enchantment&gt;</code></td>
+                    <td>Removes an enchantment from the held item.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Rules and details</h3>
+            <ul>
+              <li><code>max</code> can be replaced with any level from <strong>1 to 255</strong>.</li>
+              <li>Enchantment names accept both <code>sharpness</code> and <code>minecraft:sharpness</code>.</li>
+              <li><strong>Curse filtering:</strong> <code>all-possible</code> skips <code>binding_curse</code> and <code>vanishing_curse</code>; <code>all</code> skips <code>binding_curse</code>.</li>
+              <li><strong>Armor:</strong> <code>blast_protection</code> is not added by <code>all</code> or <code>all-possible</code> on armor.</li>
+              <li><code>all-possible</code> only applies enchantments valid for the held item (e.g. only sword enchantments on a sword). <code>all</code> applies everything regardless of item type.</li>
+            </ul>
+          </section>
+
+          <section id="examples">
+            <h2><span class="num">05</span> Examples</h2>
+            <div class="code">
+              <div class="code-label">
+                <span>Enchanter commands</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+<pre><code># Every enchantment valid for the held sword at max level
+/enchanter all-possible max
+
+# Every enchantment valid for the held sword at level 255
+/enchanter all-possible 255
+
+# Every enchantment in the game at max level
+/enchanter all max
+
+# Sharpness V on a sword
+/enchanter one sharpness max
+
+# Unbreaking X on a pickaxe
+/enchanter one unbreaking 10
+
+# Efficiency at level 255
+/enchanter one minecraft:efficiency 255
+
+# Remove an enchantment from the held item
+/enchanter remove knockback</code></pre>
+            </div>
+            <div class="callout gold">
+              <span class="ico" aria-hidden="true">💡</span>
+              <p><strong>Tip:</strong> Curses such as <code>binding_curse</code> can still be added explicitly with <code>/enchanter one binding_curse 1</code> if you really want them.</p>
+            </div>
+          </section>
+
+          <section id="how-it-works">
+            <h2><span class="num">06</span> How it works</h2>
+            <p>
+              In <strong>Minecraft 1.20.1</strong>, enchantments are stored in the <code>Enchantments</code> NBT list of the item.
+              Enchanter updates the held item stack and syncs it to the server using the same creative-inventory packet vanilla
+              uses, so the server accepts the change as a normal creative action.
+            </p>
+            <p>
+              In <strong>Minecraft 26.3</strong>, the mod uses the corresponding 26.3 item component APIs and the
+              <code>minecraft:enchantments</code> component, again syncing the result to the server through the creative-mode
+              slot packet.
+            </p>
+            <p>
+              Because the change reaches the server, enchantments are fully functional: damage calculations, tooltips, and anvil
+              behavior all match normal enchanted items.
+            </p>
+          </section>
+
+          <section id="faq">
+            <h2><span class="num">07</span> FAQ</h2>
+
+            <details class="faq">
+              <summary>Does the server need the mod?</summary>
+              <div class="faq-body">
+                <p>No. Enchanter is client-side; you can use it on servers that do not have the mod installed.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Why does the command say I cannot use it?</summary>
+              <div class="faq-body">
+                <p>Commands only work in <strong>Creative mode</strong>. Switch to Creative and make sure you are holding the item in your main hand.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Can I use level 255 enchantments on a server?</summary>
+              <div class="faq-body">
+                <p>Yes. The item is synced to the server, so level 255 enchantments are applied server-side as well. Some servers with custom plugins may restrict overpowered items.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Why is <code>blast_protection</code> missing on my armor?</summary>
+              <div class="faq-body">
+                <p><code>all</code> and <code>all-possible</code> intentionally skip <code>blast_protection</code> on armor. You can still add it with <code>/enchanter one blast_protection 4</code>.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Can I install both the 1.20.1 and 26.3 jars?</summary>
+              <div class="faq-body">
+                <p>No. Both use the mod id <code>enchanter</code>, so they conflict. Use only the jar that matches your Minecraft version. If you play both versions, use separate game directories or launcher profiles.</p>
+              </div>
+            </details>
+
+            <details class="faq">
+              <summary>Does the 26.3 build work on 26.4?</summary>
+              <div class="faq-body">
+                <p>Yes, it has been tested on 26.4. The mod declares compatibility with 26.3 and newer, but future versions may change APIs — if a command stops working after an update, check for a newer build.</p>
+              </div>
+            </details>
+          </section>
+
+          <hr>
+          <p>
+            Source code and issues: <a href="https://github.com/Mrtk1/enchanter" rel="noopener">github.com/Mrtk1/enchanter</a>.
+            Looking for item component syntax on 1.20.1? See <a href="simple-components.html">Simple Components</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Mrtk1 · MIT License</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="enchanter.html">Enchanter</a>
+        <a href="simple-components.html">Simple Components</a>
+        <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source</a>
+        <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
