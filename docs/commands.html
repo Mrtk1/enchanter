@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commands — Enchanter Wiki</title>
+  <meta name="description" content="All /enchanter commands, arguments, rules, and examples.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/enchanter-icon.png" alt="" width="30" height="30">
+        <span>Enchanter Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="commands.html" class="active">Commands</a>
+          <a href="errors.html">Errors &amp; Fixes</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Commands</h1>
+        <p>All commands edit the enchantments of the item in your main hand.</p>
+      </header>
+
+      <article class="article">
+        <div class="note">
+          <p>Hold the target item in your main hand, make sure you are in <strong>Creative mode</strong>, then run a command. Tab completion works for enchantment names.</p>
+        </div>
+
+        <h2>Command reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/enchanter all-possible max</code></td>
+                <td>Every enchantment valid for the held item, each at its own maximum level. Excludes <code>binding_curse</code> and <code>vanishing_curse</code>.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter all-possible 255</code></td>
+                <td>Same as above, but every enchantment at level 255.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter all max</code></td>
+                <td>Every enchantment in the game at its maximum level. Excludes only <code>binding_curse</code>.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter all 255</code></td>
+                <td>Same as above, but every enchantment at level 255.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter one &lt;enchantment&gt; max</code></td>
+                <td>Adds one enchantment at its maximum level.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter one &lt;enchantment&gt; 255</code></td>
+                <td>Adds one enchantment at level 255.</td>
+              </tr>
+              <tr>
+                <td><code>/enchanter remove &lt;enchantment&gt;</code></td>
+                <td>Removes one enchantment from the held item.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Arguments and rules</h2>
+        <ul>
+          <li><strong>Levels:</strong> <code>max</code> can be replaced with any level from <code>1</code> to <code>255</code>.</li>
+          <li><strong>Enchantment names:</strong> both short names and namespaced IDs work, for example <code>sharpness</code> or <code>minecraft:sharpness</code>.</li>
+          <li><strong>Curse filtering:</strong> <code>all-possible</code> skips <code>binding_curse</code> and <code>vanishing_curse</code>; <code>all</code> skips only <code>binding_curse</code>.</li>
+          <li><strong>Armor:</strong> <code>all</code> and <code>all-possible</code> do not add <code>blast_protection</code> on armor. Add it manually with <code>one</code> if you want it.</li>
+          <li><strong>all-possible vs all:</strong> <code>all-possible</code> only applies enchantments valid for the item (for example, only sword enchantments on a sword). <code>all</code> applies everything regardless of item type.</li>
+          <li><strong>Server sync:</strong> enchantments are synced to the server, so damage, tooltips, and anvil behavior match normal enchanted items.</li>
+        </ul>
+
+        <h2>Examples</h2>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code># Every enchantment valid for the held sword at max level
+/enchanter all-possible max
+
+# Every enchantment valid for the held sword at level 255
+/enchanter all-possible 255
+
+# Every enchantment in the game at max level
+/enchanter all max
+
+# Sharpness V on a sword
+/enchanter one sharpness max
+
+# Unbreaking X on a pickaxe
+/enchanter one unbreaking 10
+
+# Efficiency at level 255
+/enchanter one minecraft:efficiency 255
+
+# Remove Knockback from the held item
+/enchanter remove knockback</code></pre>
+        </div>
+
+        <h3>Adding a curse explicitly</h3>
+        <p>Curses are skipped by the bulk commands, but <code>one</code> still lets you add them on purpose:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/enchanter one binding_curse 1
+/enchanter one vanishing_curse 1</code></pre>
+        </div>
+
+        <h3>Adding blast protection to armor</h3>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/enchanter one blast_protection 4</code></pre>
+        </div>
+
+        <h2>Related pages</h2>
+        <ul>
+          <li><a href="installation.html">Installation</a> — requirements and setup.</li>
+          <li><a href="errors.html">Errors &amp; Fixes</a> — if a command fails or does nothing.</li>
+          <li><a href="faq.html">FAQ</a> — servers, versions, and other questions.</li>
+        </ul>
+
+        <footer class="page-footer">
+          Enchanter Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

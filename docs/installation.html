@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation — Enchanter Wiki</title>
+  <meta name="description" content="How to install Enchanter on Minecraft 1.20.1 and 26.3/26.4.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/enchanter-icon.png" alt="" width="30" height="30">
+        <span>Enchanter Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html" class="active">Installation</a>
+          <a href="commands.html">Commands</a>
+          <a href="errors.html">Errors &amp; Fixes</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Installation</h1>
+        <p>Choose the build that matches your Minecraft version.</p>
+      </header>
+
+      <article class="article">
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Minecraft</th>
+                <th>Fabric Loader</th>
+                <th>Fabric API</th>
+                <th>Java</th>
+                <th>Jar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>26.3 <em>(also 26.4)</em></td>
+                <td>0.20.1</td>
+                <td><code>0.165.0+26.3</code></td>
+                <td>25+</td>
+                <td><code>enchanter-1.0.0.jar</code> from <code>26.3/</code></td>
+              </tr>
+              <tr>
+                <td>1.20.1</td>
+                <td>0.16.14</td>
+                <td><code>0.92.13+1.20.1</code></td>
+                <td>17+</td>
+                <td><code>enchanter-1.0.0.jar</code> from <code>1.20.1/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Install steps</h2>
+        <ol class="steps">
+          <li>Install <strong>Fabric Loader</strong> for your Minecraft version.</li>
+          <li>Download <strong>Fabric API</strong> matching that Minecraft version and put it in <code>.minecraft/mods</code>.</li>
+          <li>Build the jar for your version from the matching source folder (or download a release), then put <code>enchanter-1.0.0.jar</code> in <code>.minecraft/mods</code>.</li>
+          <li>Launch the game. Nothing needs to be installed on the server.</li>
+        </ol>
+
+        <div class="note warn">
+          <p><strong>Do not install both Enchanter jars.</strong> The 1.20.1 and 26.3 builds share the mod id <code>enchanter</code> and will conflict. If you play both versions, use separate game directories or launcher profiles.</p>
+        </div>
+
+        <h2>Building from source</h2>
+        <p>Run the Gradle wrapper inside the project folder for your version:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>cd 26.3
+./gradlew.bat build
+# Output: 26.3/build/libs/enchanter-1.0.0.jar</code></pre>
+        </div>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>cd 1.20.1
+./gradlew.bat build
+# Output: 1.20.1/build/libs/enchanter-1.0.0.jar</code></pre>
+        </div>
+        <p>Building needs Java 25+ for the 26.3 project and Java 17+ for the 1.20.1 project, plus internet access on the first build to download Minecraft and dependencies.</p>
+
+        <h2>After installing</h2>
+        <p>Switch to Creative mode, hold the item you want to enchant, and run a command from the <a href="commands.html">Commands</a> page. If something does not work, check <a href="errors.html">Errors &amp; Fixes</a>.</p>
+
+        <footer class="page-footer">
+          Enchanter Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

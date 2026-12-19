@@ -4,7 +4,7 @@ A fully **client-side** enchantment command mod for **Fabric (Loader 0.20.1)** o
 
 Nothing needs to be installed on the server — the command is registered on the client. It works in both **singleplayer** and **multiplayer** (you still need to be in **Creative mode**). Enchantments are synced to the server, so damage, tooltips, and anvil behavior work normally.
 
-Full documentation: **[Enchanter wiki](https://mrtk1.github.io/enchanter/enchanter.html)**
+Full documentation: **[Enchanter wiki](https://enchanterwiki.github.io/commands.html)**
 
 ## Commands
 

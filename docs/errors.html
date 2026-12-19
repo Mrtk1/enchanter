@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors &amp; Fixes — Enchanter Wiki</title>
+  <meta name="description" content="Common Enchanter errors and how to fix them.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/enchanter-icon.png" alt="" width="30" height="30">
+        <span>Enchanter Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="commands.html">Commands</a>
+          <a href="errors.html" class="active">Errors &amp; Fixes</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Errors &amp; Fixes</h1>
+        <p>Common problems and how to solve them.</p>
+      </header>
+
+      <article class="article">
+        <h2>Quick lookup</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Likely cause</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/enchanter</code> is not recognized or shows red text</td>
+                <td>Mod not loaded, wrong jar version, or missing Fabric API</td>
+                <td>Check the mods folder and match the jar to your Minecraft version. See <a href="#command-not-found">Command not found</a>.</td>
+              </tr>
+              <tr>
+                <td>Game crashes or refuses to start with a duplicate mod error</td>
+                <td>Both Enchanter jars are in <code>mods</code></td>
+                <td>Keep only the jar for your Minecraft version. See <a href="#duplicate-mod">Duplicate mod</a>.</td>
+              </tr>
+              <tr>
+                <td>Command runs but nothing changes</td>
+                <td>Not in Creative mode, no item in main hand, or item cannot take enchantments</td>
+                <td>Switch to Creative, hold the item in your main hand, and check <a href="#nothing-happens">Nothing happens</a>.</td>
+              </tr>
+              <tr>
+                <td>Unknown enchantment error</td>
+                <td>Typo or wrong enchantment ID</td>
+                <td>Use tab completion or write <code>minecraft:&lt;id&gt;</code>. See <a href="#unknown-enchantment">Unknown enchantment</a>.</td>
+              </tr>
+              <tr>
+                <td>Curse or <code>blast_protection</code> is missing after <code>all</code> / <code>all-possible</code></td>
+                <td>Filtered on purpose</td>
+                <td>Add it with <code>/enchanter one &lt;enchantment&gt; &lt;level&gt;</code>. See <a href="#missing-enchantment">Missing enchantment</a>.</td>
+              </tr>
+              <tr>
+                <td>Enchantments work, but a server plugin removes them or rejects the item</td>
+                <td>Server-side plugin or anti-cheat</td>
+                <td>Not a mod bug. See <a href="#server-rejects">Server rejects the item</a>.</td>
+              </tr>
+              <tr>
+                <td>Level 255 enchantments look strange or "too high"</td>
+                <td>Expected behavior above normal vanilla levels</td>
+                <td>Use <code>max</code> instead of <code>255</code> for normal maximum levels. See <a href="#high-levels">High levels</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="command-not-found">Command not found</h2>
+        <p><strong>Symptom:</strong> typing <code>/enchanter</code> shows an "unknown or incomplete command" message, or the command is not suggested.</p>
+        <p>Check these in order:</p>
+        <ol class="steps">
+          <li>Make sure <code>enchanter-1.0.0.jar</code> is in the game's <code>mods</code> folder for the instance you launched.</li>
+          <li>Make sure you installed the jar for your Minecraft version: the 1.20.1 build on 1.20.1, the 26.3 build on 26.3 or 26.4.</li>
+          <li>Make sure Fabric API is installed and matches your Minecraft version.</li>
+          <li>Check that you are using Fabric Loader, not another loader.</li>
+          <li>Look at the game log for lines mentioning <code>enchanter</code> to confirm the mod loaded.</li>
+        </ol>
+        <div class="note warn">
+          <p><strong>Java version:</strong> the 26.3 project needs Java 25+ and the 1.20.1 project needs Java 17+. Launching with a too-old Java version can make the mod fail to load or crash at startup.</p>
+        </div>
+
+        <h2 id="duplicate-mod">Duplicate mod / both jars installed</h2>
+        <p><strong>Symptom:</strong> the game crashes on startup or Fabric reports two mods with the id <code>enchanter</code>.</p>
+        <p>You have both Enchanter jars in the same <code>mods</code> folder. Remove one of them and keep only the jar matching your Minecraft version. If you play both versions, use separate game directories or launcher profiles.</p>
+
+        <h2 id="nothing-happens">Command runs but nothing changes</h2>
+        <ul>
+          <li><strong>Creative mode only:</strong> Enchanter commands only work in Creative mode. Switch from Survival or Adventure to Creative and try again.</li>
+          <li><strong>Hold the item:</strong> the item must be in your main hand. An empty hand or an item in the off-hand is ignored.</li>
+          <li><strong>Item type:</strong> the item must be something that can hold enchantments. <code>all-possible</code> on a plain stick will not magically turn it into a sword.</li>
+          <li><strong>Item already has the enchantment:</strong> adding the same enchantment again updates its level; use <code>remove</code> first if you want it gone.</li>
+          <li><strong>Wrong command part:</strong> for a single enchantment use <code>/enchanter one &lt;enchantment&gt; max</code>, not just <code>/enchanter one</code>.</li>
+        </ul>
+
+        <h2 id="unknown-enchantment">Unknown enchantment</h2>
+        <p><strong>Symptom:</strong> the command is rejected and the enchantment name is marked as unknown or invalid.</p>
+        <ul>
+          <li>Use tab completion to pick a valid enchantment name.</li>
+          <li>Short names (<code>sharpness</code>) and namespaced names (<code>minecraft:sharpness</code>) both work.</li>
+          <li>Check the spelling; enchantments use underscores, for example <code>unbreaking</code>, <code>fire_aspect</code>, <code>blast_protection</code>.</li>
+          <li>Make sure you are using a real enchantment ID, not an item name.</li>
+        </ul>
+
+        <h2 id="missing-enchantment">Enchantment missing after a bulk command</h2>
+        <p>Some enchantments are skipped on purpose:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Skipped enchantments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>all-possible</code></td>
+                <td><code>binding_curse</code>, <code>vanishing_curse</code>, and any enchantment not valid for the item</td>
+              </tr>
+              <tr>
+                <td><code>all</code></td>
+                <td><code>binding_curse</code></td>
+              </tr>
+              <tr>
+                <td><code>all</code> or <code>all-possible</code> on armor</td>
+                <td><code>blast_protection</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Add any of them manually with <code>one</code>, for example:</p>
+        <div class="code">
+          <button class="copy-btn" type="button">Copy</button>
+<pre><code>/enchanter one blast_protection 4
+/enchanter one vanishing_curse 1</code></pre>
+        </div>
+        <p>If an enchantment is missing from <code>all-possible</code> on a sword (for example, <code>efficiency</code>), that is also expected: use <code>all</code> to apply every enchantment regardless of item type.</p>
+
+        <h2 id="server-rejects">Enchantments are reverted or rejected on a server</h2>
+        <p><strong>Symptom:</strong> the enchantments appear for a moment, then disappear; or a server plugin kicks or warns you.</p>
+        <ul>
+          <li>The mod works on servers without installing anything server-side, but server plugins and anti-cheat can still inspect or revert creative items.</li>
+          <li>Some servers restrict level 255 enchantments or custom creative items. Follow the server's rules; this is not something the mod can bypass.</li>
+          <li>If the server disallows your changes, test in singleplayer first to confirm the mod itself works.</li>
+        </ul>
+
+        <h2 id="high-levels">Level 255 looks odd or too strong</h2>
+        <p>Enchantments above their normal maximum (including level 255) are supported and synced, but they can behave oddly or look extreme depending on the enchantment. For normal maximum levels use <code>max</code> instead of <code>255</code>.</p>
+
+        <h2>Still broken?</h2>
+        <p>Report the problem on the <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">issue tracker</a> and include:</p>
+        <ul>
+          <li>Minecraft version, Fabric Loader version, and Fabric API version</li>
+          <li>Which Enchanter jar you installed (1.20.1 or 26.3)</li>
+          <li>The exact command you ran and what happened</li>
+          <li>The relevant part of the game log, including any error or crash report</li>
+        </ul>
+
+        <footer class="page-footer">
+          Enchanter Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

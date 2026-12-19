@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Enchanter Wiki</title>
+  <meta name="description" content="Frequently asked questions about Enchanter.">
+  <link rel="icon" type="image/png" href="assets/img/enchanter-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <img src="assets/img/enchanter-icon.png" alt="" width="30" height="30">
+        <span>Enchanter Wiki<small>Minecraft Fabric mod</small></span>
+      </a>
+      <div class="side-group">
+        <p class="side-title">Wiki</p>
+        <nav aria-label="Wiki pages">
+          <a href="index.html">Home</a>
+          <a href="installation.html">Installation</a>
+          <a href="commands.html">Commands</a>
+          <a href="errors.html">Errors &amp; Fixes</a>
+          <a href="faq.html" class="active">FAQ</a>
+        </nav>
+      </div>
+      <div class="side-group">
+        <p class="side-title">Links</p>
+        <nav aria-label="External links">
+          <a class="ext" href="https://github.com/Mrtk1/enchanter" rel="noopener">Source code</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">Issue tracker</a>
+          <a class="ext" href="https://github.com/Mrtk1/enchanter/releases" rel="noopener">Releases</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>FAQ</h1>
+        <p>Short answers to common questions about Enchanter.</p>
+      </header>
+
+      <article class="article">
+        <h2>Does the server need the mod?</h2>
+        <p>No. Enchanter is fully client-side, so it works on servers that do not have the mod installed. Server plugins may still restrict or revert creative items.</p>
+
+        <h2>Does it work in singleplayer and multiplayer?</h2>
+        <p>Yes, in both. Enchantments are synced to the server, so they behave like normal enchantments for damage, tooltips, and anvil behavior.</p>
+
+        <h2>Why can't I run the command in Survival?</h2>
+        <p>Commands only work in <strong>Creative mode</strong>. Switch to Creative and hold the item in your main hand.</p>
+
+        <h2>Does the 26.3 build work on 26.4?</h2>
+        <p>Yes, the 26.3 build has been tested on 26.4. It declares compatibility with 26.3 and newer, but later Minecraft versions may change APIs; if a command stops working after an update, check for a newer build.</p>
+
+        <h2>Can I install both the 1.20.1 and 26.3 jars?</h2>
+        <p>No. Both jars are named <code>enchanter-1.0.0.jar</code> and share the mod id <code>enchanter</code>, so they conflict. Use separate game directories or launcher profiles if you play both versions.</p>
+
+        <h2>What is the difference between <code>all</code> and <code>all-possible</code>?</h2>
+        <p><code>all-possible</code> only applies enchantments that are valid for the item in your hand (for example, only sword enchantments on a sword). <code>all</code> applies every enchantment in the game regardless of item type. See <a href="commands.html">Commands</a>.</p>
+
+        <h2>Why are curses not added by default?</h2>
+        <p><code>all-possible</code> skips both <code>binding_curse</code> and <code>vanishing_curse</code>; <code>all</code> skips <code>binding_curse</code>. You can still add a curse explicitly with <code>/enchanter one binding_curse 1</code>.</p>
+
+        <h2>Why is <code>blast_protection</code> missing on armor?</h2>
+        <p><code>all</code> and <code>all-possible</code> intentionally skip <code>blast_protection</code> on armor. Add it with <code>/enchanter one blast_protection 4</code>.</p>
+
+        <h2>Can I use level 255 enchantments?</h2>
+        <p>Yes. Replace <code>max</code> with <code>255</code>, or any level from 1 to 255. High levels are synced to the server, but some server plugins may reject or restrict them.</p>
+
+        <h2>Can I remove an enchantment?</h2>
+        <p>Yes: <code>/enchanter remove &lt;enchantment&gt;</code> removes that enchantment from the held item.</p>
+
+        <h2>Where is the source code?</h2>
+        <p>The source is on GitHub: <a href="https://github.com/Mrtk1/enchanter" rel="noopener">github.com/Mrtk1/enchanter</a>. The project is licensed under MIT.</p>
+
+        <h2>Something is not working</h2>
+        <p>Check <a href="errors.html">Errors &amp; Fixes</a> first. If the problem is not listed there, open an issue on the <a href="https://github.com/Mrtk1/enchanter/issues" rel="noopener">issue tracker</a>.</p>
+
+        <footer class="page-footer">
+          Enchanter Wiki · <a href="https://github.com/Mrtk1/enchanter" rel="noopener">Source on GitHub</a> · MIT License
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

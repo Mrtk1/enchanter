@@ -12,8 +12,6 @@ The legacy 1.20.1 syntax keeps working too:
 /give @s diamond_sword{Enchantments:[{id:"minecraft:sharpness",lvl:5}]}
 ```
 
-Full documentation: **[Simple Components wiki](https://mrtk1.github.io/enchanter/simple-components.html)**
-
 ## Installation
 
 1. Install [Fabric Loader 0.16.14](https://fabricmc.net/use/installer/) for Minecraft 1.20.1.

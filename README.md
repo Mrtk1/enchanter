@@ -1,10 +1,16 @@
 # Enchanter & Simple Components
 
-Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**, with English documentation hosted on GitHub Pages:
-**https://mrtk1.github.io/enchanter/**
+Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**.
 
-- **[Enchanter](docs/enchanter.html)** — client-side `/enchanter` commands to apply every enchantment at max level or 255, add a single enchantment, or remove one. No server installation required; works in singleplayer and multiplayer (Creative mode only).
-- **[Simple Components](docs/simple-components.html)** — backports Minecraft 26.3's simplified item component syntax to `/give` on 1.20.1 (for example `/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]`). Multiplayer needs it on both client and server.
+**Enchanter wiki:** https://enchanterwiki.github.io/ (English, dark theme)
+
+- **Enchanter** — client-side `/enchanter` commands to apply every enchantment at max level or 255, add a single enchantment, or remove one. No server installation required; works in singleplayer and multiplayer (Creative mode only). Wiki pages:
+  - [Home](https://enchanterwiki.github.io/)
+  - [Installation](https://enchanterwiki.github.io/installation.html)
+  - [Commands](https://enchanterwiki.github.io/commands.html)
+  - [Errors & Fixes](https://enchanterwiki.github.io/errors.html)
+  - [FAQ](https://enchanterwiki.github.io/faq.html)
+- **Simple Components** — backports Minecraft 26.3's simplified item component syntax to `/give` on 1.20.1 (for example `/give @s totem_of_undying[max_stack_size=99, enchantments={unbreaking=3}]`). Multiplayer needs it on both client and server. See [`components-1.20.1/README.md`](components-1.20.1/README.md) for its documentation.
 
 ## Project layout
 
@@ -35,6 +41,8 @@ Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**, with English docume
 - `blast_protection` is not added by `all` / `all-possible` on armor.
 - `all-possible` only adds enchantments valid for the item; `all` adds everything.
 
+Full command details, troubleshooting, and FAQ: **[Enchanter Wiki](https://enchanterwiki.github.io/)**.
+
 ## Installation
 
 - **Enchanter (26.3):** Fabric Loader 0.20.1 + Fabric API `0.165.0+26.3` + `26.3/build/libs/enchanter-1.0.0.jar`
@@ -49,15 +57,17 @@ Inside each project folder:
 ./gradlew.bat build
 ```
 
-See `26.3/README.md`, `1.20.1/README.md`, and `components-1.20.1/README.md` for project details, and the [wiki](docs/index.html) for full command and component documentation.
+See `26.3/README.md`, `1.20.1/README.md`, and `components-1.20.1/README.md` for project details.
 
 ## Wiki
 
-The static wiki lives in `docs/` and is served with GitHub Pages from the `main` branch, `/docs` folder:
+The static Enchanter wiki lives in `docs/` and is served with GitHub Pages:
 
-- `docs/index.html` — home and version matrix
-- `docs/enchanter.html` — Enchanter commands, installation, and FAQ
-- `docs/simple-components.html` — Simple Components syntax, components, examples, and limitations
+- `docs/index.html` — home
+- `docs/installation.html` — requirements and installation
+- `docs/commands.html` — command reference and examples
+- `docs/errors.html` — errors and fixes
+- `docs/faq.html` — frequently asked questions
 
 ## License
 
