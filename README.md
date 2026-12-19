@@ -2,7 +2,7 @@
 
 Fabric mods for **Minecraft 1.20.1** and **Minecraft 26.3**.
 
-**Enchanter wiki:** https://enchanterwiki.github.io/ (English, dark theme)
+**Enchanter wiki:** https://enchanterwiki.github.io/
 
 - **Enchanter** — client-side `/enchanter` commands to apply every enchantment at max level or 255, add a single enchantment, or remove one. No server installation required; works in singleplayer and multiplayer (Creative mode only). Wiki pages:
   - [Home](https://enchanterwiki.github.io/)
